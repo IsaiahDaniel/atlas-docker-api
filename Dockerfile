@@ -1,7 +1,13 @@
-FROM python:3.12-slim
-WORKDIR /srv/atlas
-COPY requirements.txt ./requirements.txt
-RUN pip install --no-cache-dir -r requirements.txt
-COPY app ./app
-EXPOSE 8000
-CMD ["uvicorn", "app.main:app", "--host", "127.0.0.1", "--port", "8001"]
+FROM node:22-alpine
+
+WORKDIR /app
+
+COPY package*.json ./
+RUN npm ci --omit=dev
+
+COPY src ./src
+
+ENV PORT=3000
+EXPOSE 3000
+
+CMD ["node", "src/server.js"]

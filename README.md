@@ -1,6 +1,6 @@
 # Project Atlas
 
-A small FastAPI service backed by PostgreSQL and Redis.
+A small Node.js service backed by PostgreSQL.
 
 ## Requirements
 - Docker Engine and Docker Compose
@@ -25,4 +25,4 @@ curl -X POST http://localhost:8000/items -H 'Content-Type: application/json' -d 
 curl http://localhost:8000/items
 ```
 
-PostgreSQL should store items durably. Redis should maintain a simple request counter.
+PostgreSQL should store items durably. 
